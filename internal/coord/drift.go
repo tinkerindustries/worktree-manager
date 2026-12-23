@@ -81,7 +81,7 @@ func (h *Handler) doctorDrift(main string, bands store.BandsFile, findings *[]ap
 		scanned++
 		if scanned > driftScanCap {
 			*notes = append(*notes, fmt.Sprintf(
-				"the generated-artefact drift check stopped after %d tracked files of %s (the cap); a generated file past the cap is not checked — the artefact paths are .claude/skills, .claude/hooks, docs/wt.md and CLAUDE.md", driftScanCap, main))
+				"the generated-artefact drift check stopped after %d tracked files of %s (the cap); a generated file past the cap is not checked — the artefact paths are .claude/skills, .claude/hooks and docs/wt.md", driftScanCap, main))
 			break
 		}
 		full := filepath.Join(main, filepath.FromSlash(file))

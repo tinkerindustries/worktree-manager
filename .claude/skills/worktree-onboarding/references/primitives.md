@@ -154,6 +154,9 @@ Every generated file closes with:
 # --- end ---
 ```
 
+`CLAUDE.md` is the exception: its block holds the instruction lines and no
+`# wt-field:` records.
+
 Regeneration replaces only the block; hand edits outside it survive. The
 markers are the `.env` block's own — one marker convention in the system.
 Unbalanced or nested markers refuse the write, naming the line numbers.

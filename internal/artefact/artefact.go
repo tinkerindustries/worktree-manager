@@ -10,6 +10,8 @@
 // templates under templates/ are the stable instruction text, and the
 // managed block each file closes with records the spec fields it came
 // from (app, descriptor filename, resources, band bases, shared names).
+// The CLAUDE.md block carries instructions and no records: agents load
+// that file every session, and its text depends on no spec field.
 //
 // The block is the machine-owned half: regeneration replaces only it, so
 // hand edits outside the block survive (plan.md §5 phase 7,
@@ -61,7 +63,8 @@ type File struct {
 	// Body is the stable instruction text, written only when the file
 	// does not exist yet.
 	Body []byte
-	// Fields are the machine-compared records of the managed block.
+	// Fields are the machine-compared records of the managed block. Nil
+	// for a file with nothing to compare.
 	Fields map[string]string
 	// BlockContent are the human-readable fact lines inside the block.
 	BlockContent []string
@@ -124,7 +127,6 @@ func Render(sp *spec.Spec, band map[string]int, opts Options) ([]File, error) {
 		{
 			Path:         CLAUDEKPath,
 			Body:         []byte("# CLAUDE.md\n\nThis repository's working instructions. The tripwire below is generated: it is replaced on regeneration, and everything above it is this repository's own."),
-			Fields:       fields,
 			BlockContent: tripwireLines(),
 		},
 	}

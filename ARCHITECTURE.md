@@ -722,7 +722,8 @@ something the mutex alone must prevent. The entry's fields are
   repo reachable through the registry has its tracked files scanned for
   the managed marker, and the recorded `# wt-field:` records are compared
   against the current spec (walk-up from the main checkout) and the band
-  ledger — `artefact.FieldsFor` is the field set on both sides. A moved
+  ledger — `artefact.FieldsFor` is the field set on both sides. A block
+  with no records, which is what `CLAUDE.md` gets, is not compared. A moved
   band, a renamed resource, a changed descriptor filename or shared list
   is one warning per generated file, naming the file, carrying the fields
   that moved as its details, with the remedy naming the skill's generate

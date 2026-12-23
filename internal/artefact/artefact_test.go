@@ -54,8 +54,8 @@ func fixtureSpec(t *testing.T) *spec.Spec {
 }
 
 // TestRenderProducesEveryArtefact: the seven generated files exist, each
-// (apart from the JSON settings) carries the managed block with the field
-// records, and the hook scripts are executable.
+// (apart from the JSON settings and CLAUDE.md) carries the managed block
+// with the field records, and the hook scripts are executable.
 func TestRenderProducesEveryArtefact(t *testing.T) {
 	sp := fixtureSpec(t)
 	files, err := Render(sp, map[string]int{"api": 8200}, Options{GuardHook: true})
@@ -74,7 +74,7 @@ func TestRenderProducesEveryArtefact(t *testing.T) {
 			t.Errorf("no artefact for %s", p)
 		}
 	}
-	for _, p := range []string{HookTripwire, HookGuard, ReferencePath, CLAUDEKPath} {
+	for _, p := range []string{HookTripwire, HookGuard, ReferencePath} {
 		f := byPath[p]
 		block := strings.Join(managed.Render(f.Fields, f.BlockContent), "\n")
 		if !strings.Contains(block, "# wt-field: app=plain-app") {
@@ -127,6 +127,38 @@ func TestRenderProducesEveryArtefact(t *testing.T) {
 		if _, ok := s["hooks"].(map[string]any)["PreToolUse"]; ok {
 			t.Error("the PreToolUse hook is declared without the developer's confirmation")
 		}
+	}
+}
+
+// TestCLAUDEBlockCarriesNoFieldRecords: the CLAUDE.md block holds the
+// instructions alone, and regenerating a file whose block has records
+// removes them without touching the repository's own text.
+func TestCLAUDEBlockCarriesNoFieldRecords(t *testing.T) {
+	root := t.TempDir()
+	path := filepath.Join(root, CLAUDEKPath)
+	existing := "# CLAUDE.md\n\nThe repository's own text.\n" +
+		strings.Join(managed.Render(map[string]string{"app": "plain-app", "band api": "8200"}, tripwireLines()), "\n") + "\n"
+	if err := os.WriteFile(path, []byte(existing), 0o644); err != nil {
+		t.Fatalf("writing CLAUDE.md: %v", err)
+	}
+	files, err := Render(fixtureSpec(t), map[string]int{"api": 8200}, Options{})
+	if err != nil {
+		t.Fatalf("Render: %v", err)
+	}
+	if err := Apply(root, files); err != nil {
+		t.Fatalf("Apply: %v", err)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("reading CLAUDE.md: %v", err)
+	}
+	want := "# CLAUDE.md\n\nThe repository's own text.\n" +
+		strings.Join(managed.Render(nil, tripwireLines()), "\n") + "\n"
+	if string(got) != want {
+		t.Errorf("CLAUDE.md after regeneration:\n%s\nwant:\n%s", got, want)
+	}
+	if strings.Contains(string(got), managed.FieldPrefix) {
+		t.Errorf("CLAUDE.md still carries field records:\n%s", got)
 	}
 }
 
