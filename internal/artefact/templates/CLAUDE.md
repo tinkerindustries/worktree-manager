@@ -26,6 +26,8 @@ Rules that bind this directory and everything rendered from it:
   with `# --- managed by wt; edits below are overwritten ---` ... `# ---
   end ---`, and records carry the `# wt-field: name=value` prefix. There
   is exactly one marker convention in the system (05-delivery.md §3.1).
+  The rendered `CLAUDE.md` block carries no records: agents load that file
+  every session, and its text depends on no spec field.
 - **No GOOS branch here.** `internal/platform` is the only package in the
   repository permitted to branch on `GOOS`, and a rendered artefact may
   not either: the generated hooks and skills run on whatever machine the

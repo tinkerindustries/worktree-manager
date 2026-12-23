@@ -220,7 +220,9 @@ Rules that bind every generated file:
   `# wt-field: name=value` record per spec field it came from (app,
   descriptor filename, resources, one band record per port resource,
   shared names). This is the `.env` block's own convention — there is
-  exactly one marker convention in the system.
+  exactly one marker convention in the system. The `CLAUDE.md` block is
+  the exception on records: it carries the markers and the instructions,
+  and no `# wt-field:` lines.
 - **The body is stable; the facts live in the block.** Anything the file
   needs at runtime reads its own block (the tripwire reads the descriptor
   filename from its own block). Regeneration replaces only the block, so
@@ -258,7 +260,9 @@ The generated artefacts:
 4. `CLAUDE.md` — the tripwire section (appended to the repo's own text
    if there is one): this repo uses per-worktree environments; never
    hardcode a port or a path, read them with `wt show`; something else
-   creates the worktree, `wt init` attaches to it.
+   creates the worktree, `wt init` attaches to it. No `# wt-field:`
+   records: agents load this file every session, and the other generated
+   files already carry them for `wt doctor`.
 
 ## Phase 6 — Patch entry points
 

@@ -119,9 +119,11 @@ The onboarding skill's exit criteria, in the layer each belongs to:
   (the refusal names the line numbers), `TestReplaceAppendsBlockToMarkerlessFile`
   (the CLAUDE.md tripwire joining a repo's own text, idempotently).
 - `internal/artefact/artefact_test.go` — the generated surface:
-  `TestRenderProducesEveryArtefact` (all seven files, the blocks carry
-  the field records, the hooks are executable, the PreToolUse entry only
-  with the developer's confirmation), `TestApplyRegeneratePreservesHandEdits`
+  `TestRenderProducesEveryArtefact` (every file, the blocks outside
+  `CLAUDE.md` carry the field records, the hooks are executable, the
+  PreToolUse entry only with the developer's confirmation),
+  `TestCLAUDEBlockCarriesNoFieldRecords` (regeneration strips records from
+  a `CLAUDE.md` block that has them), `TestApplyRegeneratePreservesHandEdits`
   (criterion 4 end to end through `Apply`), `TestRemoveSkillStopsAndAsksOnExit3`
   (criterion 5: the skill's rule is to stop and ask on exit 3 and
   `--force` never appears as a remedy), `TestBriefingRefusesWithDescriptorMissing`
